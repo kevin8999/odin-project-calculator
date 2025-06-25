@@ -29,10 +29,28 @@
     height: 360px;
     width: 250px;
 
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
     margin-left: auto;
     margin-right: auto;
     margin-top: 25px;
     margin-bottom: 25px;
+
+    border-radius: 25px;
+}
+
+.button {
+    box-sizing: border-box;
+    background-color: green;
+    height: auto;
+    width: 25px;
+
+    /* Set each row to be 4 buttons wide */
+    flex: 1 0 21%;
+
+    margin: 5px;
 
     border-radius: 25px;
 }
