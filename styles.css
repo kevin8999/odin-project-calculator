@@ -1,56 +1,49 @@
 .background {
     box-sizing: border-box;
     background-color: #555;
-    height: 500px;
-    width: 300px;
+    height: 750px;
+    width: 450px;
     margin: auto;
-    border-radius: 25px;
-
-    padding: 10px;
+    border-radius: 37.5px;
+    padding: 15px;
 }
 
 .display {
     box-sizing: border-box;
     background-color: #8f8f8f;
-    height: 50px;
-    width: 250px;
-
-    margin-top: 25px;
-    margin-bottom: 25px;
+    height: 75px;
+    width: 375px;
+    margin-top: 37.5px;
+    margin-bottom: 37.5px;
     margin-left: auto;
     margin-right: auto;
-
-    border-radius: 25px;
+    border-radius: 37.5px;
 }
 
 .buttons {
     box-sizing: border-box;
     background-color: #8f8f8f;
-    height: 360px;
-    width: 250px;
-
+    height: 540px;
+    width: 375px;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-
     margin-left: auto;
     margin-right: auto;
-    margin-top: 25px;
-    margin-bottom: 25px;
-
-    border-radius: 25px;
+    margin-top: 37.5px;
+    margin-bottom: 37.5px;
+    border-radius: 37.5px;
+    padding: 7.5px;
 }
 
 .button {
     box-sizing: border-box;
     background-color: green;
     height: auto;
-    width: 25px;
-
-    /* Set each row to be 4 buttons wide */
-    flex: 1 0 21%;
-
-    margin: 5px;
-
-    border-radius: 25px;
+    width: 37.5px;
+    flex: 1 0 20%;
+    margin: 7.5px;
+    border-radius: 37.5px;
+    color: white;
+    font-size: 22.5px;
 }
