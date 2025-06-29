@@ -29,7 +29,6 @@ function renderButtons() {
         for (let label of row) {
             const btn = document.createElement("button");
             btn.textContent = label;
-            console.log(i + " : " + label + "\n");
             btn.className = "button";
             wrapper.appendChild(btn);
             i++;
@@ -38,3 +37,23 @@ function renderButtons() {
 }
 
 renderButtons();
+
+function renderDisplay() {
+
+}
+
+function getNumberOnDisplay() {
+    // Grabs the number displayed on the calculator
+    let container = document.querySelector(".numbers");
+    let text = container.textContent;
+
+    // Convert to integer
+    text = text.replaceAll(" ", "");
+    let num = Number(text);
+
+    console.log(num);
+
+    return num;
+}
+
+getNumberOnDisplay();

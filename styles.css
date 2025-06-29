@@ -47,3 +47,22 @@
     color: white;
     font-size: 22.5px;
 }
+
+@font-face {
+    font-family: "sevenSegmentDisplay";
+    src: url("./digital-7/digital-7.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+.numbers {
+    text-align-last: right;
+    height: 75px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    color: white;
+    padding-right: 30px;
+
+    font-family: "sevenSegmentDisplay";
+    font-size: 50px;
+}
