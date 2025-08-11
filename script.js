@@ -11,6 +11,21 @@ let currNum = 0;
 let lastOperation = null;
 let displayText = "0";
 
+function calculate(num1, num2, operation) {
+    if (operation == "+") {
+        return num1 + num2;
+    }
+    else if (operation == "-") {
+        return num1 - num2;
+    }
+    else if (operation == multiply) {
+        return num1 * num2;
+    }
+    else if (operation == divide) {
+        return num1 / num2;
+    }
+}
+
 function renderButtons() {
     /*  Renders buttons on the calculator
     
