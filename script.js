@@ -11,11 +11,16 @@ function renderButtons() {
             0   .   =   +
      */
 
+    const sqrt = '\u221A';
+    const plusMinus = '\u00B1';
+    const divide = '\u00F7';
+    const multiply = '\u00D7';
+
     const buttonText = [
-        ['\u221A', '^', 'CE', 'ON'],
-        ['MRC', 'M-', 'M+', '+/-'],
-        ['7', '8', '9', '\u00F7'],
-        ['4', '5', '6', '\u00D7'],
+        [sqrt, '^', 'CE', 'ON'],
+        ['MRC', 'M-', 'M+', plusMinus],
+        ['7', '8', '9', divide],
+        ['4', '5', '6', multiply],
         ['1', '2', '3', '-'],
         ['0', '.', '=', '+']
     ];
