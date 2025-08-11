@@ -60,16 +60,30 @@ function renderButtons() {
                 btn.className += " " + label;
             }
 
+            btn.addEventListener("click", () => updateDisplay(label));
+
             wrapper.appendChild(btn);
             i++;
         }
     }
 }
 
-renderButtons();
+function renderDisplay(number) {
+    // Renders number to display where number is a float or integer
+    let container = document.querySelector(".numbers");
 
-function renderDisplay() {
+    // Convert number to string
+    let str = number.toString();
+    console.log("Display: " + str);
+    str = str.replaceAll("1", " 1");  // Add an extra space in front of the 1 to make it consistent with the 7-segment display font
 
+    // If the first character is 0
+    if (str[0] == "0") {
+        // Slice out the first character
+        str = str.slice(1);
+    }
+
+    container.textContent = str;
 }
 
 function getNumberOnDisplay() {
@@ -84,6 +98,22 @@ function getNumberOnDisplay() {
     console.log(num);
 
     return num;
+}
+
+function updateDisplay(label) {
+    // Updates display based on the button clicked
+    if (typeof label !== 'string') {
+        throw new TypeError('Parameter must be a string');
+    }
+
+    let number = getNumberOnDisplay();
+
+    // If label is an integer
+    if (isFinite(label)) {
+        let newNum = String(number) + label;
+        renderDisplay(newNum);
+        console.log(label + " added to display")
+    }
 }
 
 getNumberOnDisplay();
