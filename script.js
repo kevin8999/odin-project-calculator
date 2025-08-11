@@ -95,8 +95,6 @@ function getNumberOnDisplay() {
     text = text.replaceAll(" ", "");
     let num = Number(text);
 
-    console.log(num);
-
     return num;
 }
 
