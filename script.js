@@ -96,17 +96,17 @@ function renderDisplay(number) {
     let container = document.querySelector(".numbers");
 
     // Convert number to string
-    let str = number.toString();
-    console.log("Display: " + str);
-    str = str.replaceAll("1", " 1");  // Add an extra space in front of the 1 to make it consistent with the 7-segment display font
+    displayText = number.toString();
+    displayText = displayText.replaceAll("1", " 1");  // Add an extra space in front of the 1 to make it consistent with the 7-segment display font
 
     // If the first character is 0
-    if (str[0] == "0") {
+    if (displayText[0] == "0" && displayText.length > 1 && displayText.includes(".") == false) {
         // Slice out the first character
-        str = str.slice(1);
+        displayText = displayText.slice(1);
     }
 
-    container.textContent = str;
+    container.textContent = displayText;
+    console.log("Display: " + displayText);
 }
 
 function getNumberOnDisplay() {
