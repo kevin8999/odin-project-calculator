@@ -114,4 +114,11 @@ function updateDisplay(label) {
     }
 }
 
-getNumberOnDisplay();
+function main() {
+    // Runs calculator
+    renderButtons();
+    renderDisplay(0);
+    getNumberOnDisplay();
+}
+
+main();
