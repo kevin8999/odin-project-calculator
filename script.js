@@ -1,3 +1,16 @@
+// Symbols
+const sqrt = '\u221A';
+const plusMinus = '\u00B1';
+const divide = '\u00F7';
+const multiply = '\u00D7';
+const equals = "=";
+
+// Numbers for calculator
+let prevNum = 0;
+let currNum = 0;
+let lastOperation = null;
+let displayText = "0";
+
 function renderButtons() {
     /*  Renders buttons on the calculator
     
@@ -10,11 +23,6 @@ function renderButtons() {
             1   2   3   -
             0   .   =   +
      */
-
-    const sqrt = '\u221A';
-    const plusMinus = '\u00B1';
-    const divide = '\u00F7';
-    const multiply = '\u00D7';
 
     const buttonText = [
         [sqrt, '^', 'CE', 'ON'],
