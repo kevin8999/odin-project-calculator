@@ -45,7 +45,11 @@
     margin: 7.5px;
     border-radius: 37.5px;
     color: white;
-    font-size: 22.5px;
+    font-size: 40px;
+}
+
+.buttons>.mrc-button {
+    font-size: 25px;
 }
 
 @font-face {
