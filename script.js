@@ -30,11 +30,36 @@ function renderButtons() {
 
     let i = 0;
 
+    // Assign an extra class name for all buttons that have 
+    // special characters
+    const specialClasses = {
+        "MRC": "mrc-button",
+        "^": "exponent",
+        ".": "decimal-point",
+        [divide]: "divide",
+        [multiply]: "multiply",
+        [plusMinus]: "plus-minus",
+        [sqrt]: "square-root",
+        "-": "minus",
+        "+": "plus",
+        "=": "equals"
+    };
+
     for (let row of buttonText) {
         for (let label of row) {
             const btn = document.createElement("button");
             btn.textContent = label;
+
             btn.className = "button";
+
+            // Add extra class signifying button's text
+            if (label in specialClasses) {
+                btn.className += " " + specialClasses[label];
+            }
+            else {
+                btn.className += " " + label;
+            }
+
             wrapper.appendChild(btn);
             i++;
         }
