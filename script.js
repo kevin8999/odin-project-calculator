@@ -221,6 +221,14 @@ function updateDisplay(label) {
         return;
     }
 
+    // +/- button (toggles positive and negative)
+    if (label == plusMinus) {
+        let temp = getNumberOnDisplay();
+        temp = Number(temp);
+        temp *= -1;
+        renderDisplay(temp);
+        console.log("Modified positive/negative sign");
+    }
 }
 
 function main() {
