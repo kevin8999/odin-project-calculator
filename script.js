@@ -215,9 +215,9 @@ function updateDisplay(label) {
             values[0] = 0;
             values[1] = 0;
             values[2] = null;
-            console.log("Equals button pressed.");
             displayText = "";
         }
+        console.log("Equals button pressed.");
         return;
     }
 
