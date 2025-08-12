@@ -99,6 +99,8 @@ function renderButtons() {
 
 function renderDisplay(number) {
     // Renders number to display where number is a float or integer
+    const MAX_PLACES = 9;
+
     let container = document.querySelector(".numbers");
 
     // Convert number to string
@@ -111,8 +113,10 @@ function renderDisplay(number) {
         displayText = displayText.slice(1);
     }
 
-    container.textContent = displayText;
-    console.log("Display: " + displayText);
+    let reducedText = displayText.slice(0, MAX_PLACES);
+
+    container.textContent = reducedText;
+    console.log("Display: " + reducedText);
 }
 
 function getNumberOnDisplay() {
