@@ -13,6 +13,7 @@ let displayText = "0";
 function calculate(num1, num2, operation) {
     num1 = Number(num1);
     num2 = Number(num2);
+    let answer = NaN;
 
     if (operation == "+") {
         answer = num1 + num2;
