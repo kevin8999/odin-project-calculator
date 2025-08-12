@@ -27,6 +27,9 @@ function calculate(num1, num2, operation) {
     else if (operation == divide) {
         answer = num1 / num2;
     }
+    else if (operation == "^") {
+        answer = num1 ** num2;
+    }
 
     console.log(num1 + " " + operation + " " + num2 + " = " + answer);
     return answer;
@@ -175,10 +178,8 @@ function updateDisplay(label) {
         return;
     }
 
-    // BASIC OPERATIONS (add, subtract, multiply, divide)
-
-    // Calculator : no operation
-    if (label == "+" || label == "-" || label == multiply || label == divide) {
+    // Calculator : basic operations
+    if (label == "+" || label == "-" || label == multiply || label == divide || label == "^") {
         if (values[2] == null) {
             values[0] = getNumberOnDisplay();
             values[2] = label;
