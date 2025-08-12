@@ -181,7 +181,6 @@ function updateDisplay(label) {
             console.log(label + " operation pressed. Operation saved");
 
             renderDisplay(values[0]);
-            displayText = "";
         }
         else {
             console.log("Intermediate operation: " + label);
@@ -206,6 +205,7 @@ function updateDisplay(label) {
             result = calculate(values[0], values[1], values[2]);
             renderDisplay(result);
             values[2] = null;
+            displayText = "";
         }
         else {
             values[0] = 0;
