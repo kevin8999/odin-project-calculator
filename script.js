@@ -6,22 +6,28 @@ const multiply = '\u00D7';
 const equals = "=";
 
 // Numbers for calculator
-let prevNum = 0;
-let currNum = 0;
-let lastOperation = null;
+let values = [0, 0, null]; // Stores as first value, second value, and operation
+let result = 0;
 let displayText = "0";
 
 function calculate(num1, num2, operation) {
+    num1 = Number(num1);
+    num2 = Number(num2);
+
     if (operation == "+") {
+        console.log(num1 + operation + num2 + " = " + (num1 + num2));
         return num1 + num2;
     }
     else if (operation == "-") {
+        console.log(num1 + operation + num2 + " = " + (num1 - num2));
         return num1 - num2;
     }
     else if (operation == multiply) {
+        console.log(num1 + operation + num2 + " = " + (num1 * num2));
         return num1 * num2;
     }
     else if (operation == divide) {
+        console.log(num1 + operation + num2 + " = " + (num1 / num2));
         return num1 / num2;
     }
 }
@@ -116,9 +122,8 @@ function getNumberOnDisplay() {
 
     // Convert to integer
     text = text.replaceAll(" ", "");
-    let num = Number(text);
 
-    return num;
+    return text;
 }
 
 function updateDisplay(label) {
@@ -127,20 +132,95 @@ function updateDisplay(label) {
         throw new TypeError('Parameter must be a string');
     }
 
-    let number = getNumberOnDisplay();
-
-    // If label is an integer
+    // If label is a number
     if (isFinite(label)) {
-        let newNum = String(number) + label;
-        renderDisplay(newNum);
-        console.log(label + " added to display")
+        if (values[2] == null) {
+            displayText += label;
+            console.log(label + " added to display")
+        }
+        else if (values[2] == equals) {
+            displayText = label;
+        }
+        else if (values[2] != null) {
+            displayText += label;
+        }
+        console.log("Number: " + displayText);
+        renderDisplay(displayText);
+        return;
     }
+    // Clear entry
+    else if (label == "CE") {
+        renderDisplay("0");
+        values[0] = 0;
+        values[1] = 0;
+        values[2] = null;
+        console.log("Display cleared.");
+        return;
+    }
+    // Add decimal point
+    else if (label == ".") {
+        console.log("Decimal point pressed");
+
+        // If number does not have decimal point
+        if (displayText == "")
+            displayText += "0";
+        if (displayText.includes(".") == false) {
+            displayText += ".";
+        }
+        renderDisplay(displayText);
+        return;
+    }
+
+    // BASIC OPERATIONS (add, subtract, multiply, divide)
+
+    // Calculator : no operation
+    if (label == "+" || label == "-" || label == multiply || label == divide) {
+        if (values[2] == null) {
+            values[0] = getNumberOnDisplay();
+            values[2] = label;
+            console.log(label + " operation pressed. Operation saved");
+
+            renderDisplay(values[0]);
+            displayText = "";
+        }
+        else {
+            console.log("Intermediate operation: " + label);
+            values[1] = getNumberOnDisplay();
+            result = calculate(values[0], values[1], values[2]);
+
+            result = String(result);
+            renderDisplay(result);
+
+            values[0] = result;
+            values[1] = NaN;
+            values[2] = label;
+        }
+    }
+
+    // Equals sign
+    if (label == equals) {
+        if (values[2] != null) {
+            values[1] = getNumberOnDisplay();
+            result = calculate(values[0], values[1], values[2]);
+            renderDisplay(result);
+            values[2] = null;
+        }
+        else {
+            values[0] = 0;
+            values[1] = 0;
+            values[2] = null;
+            console.log("Equals button pressed.");
+            displayText = "";
+            return;
+        }
+    }
+
 }
 
 function main() {
     // Runs calculator
     renderButtons();
-    renderDisplay(0);
+    renderDisplay("0");
     getNumberOnDisplay();
 }
 
