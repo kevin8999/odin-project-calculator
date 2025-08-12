@@ -15,21 +15,20 @@ function calculate(num1, num2, operation) {
     num2 = Number(num2);
 
     if (operation == "+") {
-        console.log(num1 + operation + num2 + " = " + (num1 + num2));
-        return num1 + num2;
+        answer = num1 + num2;
     }
     else if (operation == "-") {
-        console.log(num1 + operation + num2 + " = " + (num1 - num2));
-        return num1 - num2;
+        answer = num1 - num2;
     }
     else if (operation == multiply) {
-        console.log(num1 + operation + num2 + " = " + (num1 * num2));
-        return num1 * num2;
+        answer = num1 * num2;
     }
     else if (operation == divide) {
-        console.log(num1 + operation + num2 + " = " + (num1 / num2));
-        return num1 / num2;
+        answer = num1 / num2;
     }
+
+    console.log(num1 + " " + operation + " " + num2 + " = " + answer);
+    return answer;
 }
 
 function renderButtons() {
