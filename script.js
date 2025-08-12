@@ -195,6 +195,8 @@ function updateDisplay(label) {
             values[1] = NaN;
             values[2] = label;
         }
+        displayText = "";
+        return;
     }
 
     // Equals sign
@@ -211,8 +213,8 @@ function updateDisplay(label) {
             values[2] = null;
             console.log("Equals button pressed.");
             displayText = "";
-            return;
         }
+        return;
     }
 
 }
